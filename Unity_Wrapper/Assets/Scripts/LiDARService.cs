@@ -14,7 +14,7 @@ public static class LiDARService
         `LiDAR_datta` holds the current LiDARA data frame.
         Access this variable in any script as `line` variable,
 
-        while (LiDARService.buffer.TryDequeue(out string line))
+        while (LiDARService.LiDAR_data.TryDequeue(out string line))
         {
             UnityEngine.Debug.Log(line);
             // FORMAT: [[polar_r], [polar_theta], [polar_intensity]]
@@ -44,7 +44,7 @@ public static class LiDARService
         if (simulate) psi.ArgumentList.Add("--simulate");
 
         // Forced Simulation Mode Activated for Debug and tesing
-        psi.ArgumentList.Add("--simulate"); // Disable in prod.
+        // psi.ArgumentList.Add("--simulate"); // Disable in prod.
         //////////////////////////////////////////////////////
 
         p = Process.Start(psi);

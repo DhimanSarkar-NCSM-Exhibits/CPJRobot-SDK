@@ -27,6 +27,8 @@
 [Aa]ssets/[Ss]treaming[Aa]ssets/**
 ![Aa]ssets/[Ss]cripts/**
 ![Aa]ssets/[Ss]treaming[Aa]ssets/PUT EXECUTABLE BINARIES AT THIS LOCATOIN
+![Aa]ssets/[Ss]cenes/
+![Aa]ssets/[Ss]cenes/**
 
 # Unity Package Manager cache
 [Mm]emoryCaptures/
