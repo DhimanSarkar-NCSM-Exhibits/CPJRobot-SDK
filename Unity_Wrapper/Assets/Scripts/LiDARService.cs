@@ -7,7 +7,7 @@ public static class LiDARService
 {
     public static string ip = "192.168.1.10"; // Defatult IP 192.168.1.10
     public static int port = 25168; // Default Port 25168
-    public static bool simulate = false;
+    public static bool simulate = true;
 
     public static readonly ConcurrentQueue<string> LiDAR_data = new ConcurrentQueue<string>();
     /*
