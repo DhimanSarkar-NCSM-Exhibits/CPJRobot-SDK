@@ -7,20 +7,20 @@ using UnityEngine.Events;
 
 public class ZoneDetector : MonoBehaviour
 {
-    public string configFile = "zones.txt";
+    public string configFile = "zone_config.txt";
     public float scale = 0.001f;
     public bool debugLog = false;            // log zone counts to Console
     public UnityEvent<string> onZoneEnter;   // zone name
     public UnityEvent<string> onZoneExit;
-    public static event System.Action<LidarZone, bool> ZoneChanged;
+    public static event System.Action<Zone, bool> ZoneChanged;
 
     // zone name -> number of points currently inside. Only zones with points > 0 are present.
     public static readonly ConcurrentDictionary<string, int> ZoneCounts = new ConcurrentDictionary<string, int>();
 
-    List<LidarZone> zones = new List<LidarZone>();
+    List<Zone> zones = new List<Zone>();
     List<Vector2> pts = new List<Vector2>();
     StringBuilder sb = new StringBuilder();
-    int frames, lastPts;
+    int lastPts;
     string cfgPath;
 
     void Start()
@@ -38,7 +38,7 @@ public class ZoneDetector : MonoBehaviour
         if (lidar_data_frame == null) return;
 
         LiDARDataParse.ToPoints(lidar_data_frame, scale, pts);
-        frames++; lastPts = pts.Count;
+        lastPts = pts.Count;
 
         sb.Clear();
         foreach (var z in zones)
@@ -65,7 +65,7 @@ public class ZoneDetector : MonoBehaviour
         }
 
         if (debugLog && sb.Length > 0)
-            Debug.Log($"[LiDAR frame {frames} | Unity {Time.frameCount}] {sb}");
+            Debug.Log($"Unity {Time.frameCount}] {sb}");
     }
 
     void OnDestroy() { ZoneCounts.Clear(); }

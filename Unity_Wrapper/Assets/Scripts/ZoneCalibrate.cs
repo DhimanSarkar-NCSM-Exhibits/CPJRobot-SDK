@@ -7,8 +7,8 @@ public class ZoneCalibrator : MonoBehaviour
     public LidarPolarPlot plot;
     public bool hideCursor = true;
     public bool fullScreenCrosshair = false;   // true = lines span the whole screen
-    public float crossArm = 12f;               // px, used when fullScreenCrosshair is false
-    public float dotSize = 8f;
+    public float crossArm = 100f;               // px, used when fullScreenCrosshair is false
+    public float dotSize = 20f;
     public Color crossColor = Color.red;
     public Color dotColor = Color.cyan;
 

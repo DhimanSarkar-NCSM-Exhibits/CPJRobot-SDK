@@ -3,7 +3,7 @@ using System.Globalization;
 using System.IO;
 using UnityEngine;
 
-public class LidarZone
+public class Zone
 {
     public string name;
     public Vector2[] pts = new Vector2[4];
@@ -27,9 +27,9 @@ public class LidarZone
 
 public static class ZoneConfig
 {
-    public static List<LidarZone> Load(string path)
+    public static List<Zone> Load(string path)
     {
-        var zones = new List<LidarZone>();
+        var zones = new List<Zone>();
         if (!File.Exists(path)) { Debug.LogError("Zone config not found: " + path); return zones; }
 
         int ln = 0;
@@ -43,7 +43,7 @@ public static class ZoneConfig
             if (f.Length != 10) { Debug.LogWarning($"zones.txt line {ln}: expected 10 fields, got {f.Length}"); continue; }
             try
             {
-                var z = new LidarZone { name = f[0].Trim() };
+                var z = new Zone { name = f[0].Trim() };
                 for (int i = 0; i < 4; i++)
                     z.pts[i] = new Vector2(
                         float.Parse(f[1 + 2 * i], CultureInfo.InvariantCulture),
