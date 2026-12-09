@@ -73,7 +73,7 @@ public class ZoneDetector : MonoBehaviour
     void OnGUI()
     {
         GUI.Label(new Rect(10, 10, 900, 20),
-            $"cfg exists={File.Exists(cfgPath)} zones={zones.Count} frames={frames} points={lastPts}");
+            $"cfg exists={File.Exists(cfgPath)} zones={zones.Count} points={lastPts}");
         int y = 10;
         foreach (var z in zones)
             GUI.Label(new Rect(10, y += 20, 400, 20), $"{z.name}: {z.count}/{z.threshold} {(z.active ? "ACTIVE" : "")}");
